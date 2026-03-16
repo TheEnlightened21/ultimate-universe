@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Universe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/nav.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Crimson Pro', serif; color: #e8d5a3; }
+
+#bg-canvas {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none; opacity: .45;
+}
+.landing-hero, .feature-grid, .landing-footer { position: relative; z-index: 1; }
+
+.section-divider {
+  width: 60px; height: 0.5px;
+  background: #2a2a40;
+  margin: 0 auto 48px;
+  position: relative; z-index: 1;
+}
+
+.faction-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto 48px;
+}
+.faction-card {
+  background: #0f0f18;
+  border: 0.5px solid #1e1e2e;
+  border-radius: 8px;
+  padding: 14px 12px;
+  text-align: center;
+  transition: border-color .2s, transform .2s;
+}
+.faction-card:hover { border-color: #2a2a40; transform: translateY(-2px); }
+.faction-card.op  { border-top: 2px solid #f97316; }
+.faction-card.nar { border-top: 2px solid #6366f1; }
+.faction-card.ds  { border-top: 2px solid #e11d48; }
+.faction-count {
+  font-family: 'Cinzel', serif;
+  font-size: 28px; font-weight: 700;
+  line-height: 1; margin-bottom: 4px;
+}
+.faction-card.op  .faction-count { color: #f97316; }
+.faction-card.nar .faction-count { color: #818cf8; }
+.faction-card.ds  .faction-count { color: #fb7185; }
+.faction-name {
+  font-family: 'Cinzel', serif;
+  font-size: 8px; letter-spacing: 1.5px; color: #44445a;
+}
+.world-new-card {
+  background: #12121a;
+  border: 0.5px solid #2a2a40;
+  border-radius: 10px;
+  padding: 16px 24px;
+  max-width: 480px; width: 100%;
+  margin: 0 auto 48px;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: 10px; letter-spacing: 1px; color: #333355;
+}
+</style>
+</head>
+<body class="landing">
+
+<script src="js/nav.js"></script>
+<canvas id="bg-canvas"></canvas>
+
+<!-- HERO -->
+<section class="landing-hero">
+  <div class="hero-eyebrow">ANIME CROSSOVER WORLD SIMULATOR</div>
+  <h1 class="hero-title">ULTIMATE<br><span>UNIVERSE</span></h1>
+  <p class="hero-subtitle">Three worlds. One sandbox. No rules.</p>
+
+  <div class="hero-anime-tags">
+    <span class="hero-atag op">ONE PIECE</span>
+    <span class="hero-atag nar">NARUTO</span>
+    <span class="hero-atag ds">DEMON SLAYER</span>
+  </div>
+
+  <div id="status-area"></div>
+
+  <div class="hero-cta">
+    <a href="simulator.html" class="cta-btn primary" id="cta-primary">ENTER THE UNIVERSE</a>
+    <a href="roster.html" class="cta-btn secondary">VIEW ROSTER</a>
+  </div>
+
+  <div class="faction-grid">
+    <div class="faction-card op">
+      <div class="faction-count">7</div>
+      <div class="faction-name">ONE PIECE</div>
+    </div>
+    <div class="faction-card nar">
+      <div class="faction-count">6</div>
+      <div class="faction-name">NARUTO</div>
+    </div>
+    <div class="faction-card ds">
+      <div class="faction-count">7</div>
+      <div class="faction-name">DEMON SLAYER</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- FEATURES -->
+<div class="feature-grid">
+  <div class="feature-card">
+    <span class="feature-icon">⚔</span>
+    <div class="feature-title">AUTONOMOUS COMBAT</div>
+    <div class="feature-desc">NPCs fight, form alliances, and seek revenge based on personality, power tier, and grudge memory — with no scripted outcomes.</div>
+  </div>
+  <div class="feature-card">
+    <span class="feature-icon">🏴</span>
+    <div class="feature-title">FACTION WARS</div>
+    <div class="feature-desc">Tensions between factions build over time. When they snap, full-scale war erupts — reshaping territory and alliances across the universe.</div>
+  </div>
+  <div class="feature-card">
+    <span class="feature-icon">🌍</span>
+    <div class="feature-title">LIVING WORLD</div>
+    <div class="feature-desc">Six contested regions. A dynamic threat leaderboard. Power scaling that rewards dominance and punishes defeat. Every session is different.</div>
+  </div>
+  <div class="feature-card">
+    <span class="feature-icon">🌩</span>
+    <div class="feature-title">WORLD EVENTS</div>
+    <div class="feature-desc">Blood Moons, Chakra Flux, Tailed Beast Awakenings — unpredictable global events that shift the odds and force the universe to react.</div>
+  </div>
+  <div class="feature-card">
+    <span class="feature-icon">↑</span>
+    <div class="feature-title">RESURRECTION</div>
+    <div class="feature-desc">The fallen return. Stronger NPCs take longer to resurrect — arriving diminished but unbroken, with old grudges intact.</div>
+  </div>
+  <div class="feature-card">
+    <span class="feature-icon">◎</span>
+    <div class="feature-title">POWER SCALING</div>
+    <div class="feature-desc">Win streaks push tiers higher. Deaths drag them lower. The hierarchy is never permanent — anyone can rise, and anyone can fall.</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="landing-footer">
+  <span>ULTIMATE UNIVERSE</span>
+  <span>·</span>
+  <a href="simulator.html">SIMULATOR</a>
+  <span>·</span>
+  <a href="roster.html">ROSTER</a>
+  <span>·</span>
+  <a href="world.html">WORLD MAP</a>
+  <span>·</span>
+  <a href="chronicle.html">CHRONICLE</a>
+</footer>
+
+<script>
+// Background particles
+(function () {
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles;
+  const COLORS = ['#f97316','#6366f1','#e11d48','#c9a84c','#9a8fc0'];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  function init() {
+    particles = Array.from({ length: 55 }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 1.2 + 0.3,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: (Math.random() - 0.5) * 0.3,
+      col: COLORS[Math.floor(Math.random() * COLORS.length)],
+      alpha: Math.random() * 0.4 + 0.1,
+    }));
+  }
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.col;
+      ctx.globalAlpha = p.alpha;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    });
+    requestAnimationFrame(frame);
+  }
+  resize(); init(); frame();
+  window.addEventListener('resize', () => { resize(); init(); });
+})();
+
+// World status card
+(function () {
+  const area = document.getElementById('status-area');
+  const nav  = window.UU_NAV;
+  if (!nav) return;
+
+  if (nav.isLive) {
+    area.innerHTML = `
+      <div class="world-status-card">
+        <div class="wsc-header">
+          <div class="wsc-dot"></div>
+          UNIVERSE ACTIVE
+        </div>
+        <div class="wsc-stats">
+          <div class="wsc-stat">
+            <div class="wsc-stat-val">${nav.worldDay}</div>
+            <div class="wsc-stat-label">DAY</div>
+          </div>
+          <div class="wsc-stat">
+            <div class="wsc-stat-val">${nav.worldEvents}</div>
+            <div class="wsc-stat-label">EVENTS</div>
+          </div>
+          <div class="wsc-stat">
+            <div class="wsc-stat-val">${nav.worldDeaths}</div>
+            <div class="wsc-stat-label">DEATHS</div>
+          </div>
+          <div class="wsc-stat">
+            <div class="wsc-stat-val">${nav.worldWars}</div>
+            <div class="wsc-stat-label">WARS</div>
+          </div>
+        </div>
+        ${nav.lastEventText
+          ? `<div class="wsc-last-event">Last: ${nav.lastEventText.slice(0, 90)}${nav.lastEventText.length > 90 ? '…' : ''}</div>`
+          : ''}
+      </div>`;
+    document.getElementById('cta-primary').textContent = 'CONTINUE';
+  } else {
+    area.innerHTML = `<div class="world-new-card">NO UNIVERSE ACTIVE — START A NEW SIMULATION</div>`;
+  }
+})();
+</script>
+
+</body>
+</html>

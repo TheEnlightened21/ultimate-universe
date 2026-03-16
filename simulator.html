@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulator — Ultimate Universe</title>
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script src="js/nav.js"></script>
+
+<div id="uu">
+
+  <!-- STAT BAR -->
+  <div id="topbar">
+    <div class="stats-row" style="margin-left:0">
+      <div class="stat-pill">Events    <span id="s-ev">0</span></div>
+      <div class="stat-pill">Deaths    <span id="s-de">0</span></div>
+      <div class="stat-pill">Risen     <span id="s-ri">0</span></div>
+      <div class="stat-pill">Crits     <span id="s-cr">0</span></div>
+      <div class="stat-pill">Chains    <span id="s-ch">0</span></div>
+      <div class="stat-pill">Alliances <span id="s-al2">0</span></div>
+      <div class="stat-pill">Wars      <span id="s-wa">0</span></div>
+      <div class="stat-pill">Day       <span id="s-dy">1</span></div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div id="main">
+
+    <!-- FEED COLUMN -->
+    <div id="feed-col">
+      <div id="feed-header">
+        <div class="pulse"></div>
+        LIVE EVENT FEED
+        <span id="prog-bar" style="margin-left:auto"><span id="prog-fill"></span></span>
+      </div>
+
+      <!-- FILTER BAR -->
+      <div id="filter-bar">
+        <div class="filter-row">
+          <span class="filter-label">TYPE</span>
+          <button class="filter-btn filter-btn-type active" data-val="all"     onclick="setFilterType('all')">ALL</button>
+          <button class="filter-btn filter-btn-type" data-val="combat"   onclick="setFilterType('combat')" >COMBAT</button>
+          <button class="filter-btn filter-btn-type" data-val="death"    onclick="setFilterType('death')"  >DEATH</button>
+          <button class="filter-btn filter-btn-type" data-val="alliance" onclick="setFilterType('alliance')">ALLIANCE</button>
+          <button class="filter-btn filter-btn-type" data-val="war"      onclick="setFilterType('war')"    >WAR</button>
+          <button class="filter-btn filter-btn-type" data-val="weather"  onclick="setFilterType('weather')">WEATHER</button>
+          <button class="filter-btn filter-btn-type" data-val="chain"    onclick="setFilterType('chain')"  >CHAIN</button>
+          <span id="filter-count"></span>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">ANIME</span>
+          <button class="filter-btn filter-btn-anime active"    data-val="all" onclick="setFilterAnime('all')">ALL</button>
+          <button class="filter-btn filter-btn-anime op"  data-val="op"  onclick="setFilterAnime('op')" >ONE PIECE</button>
+          <button class="filter-btn filter-btn-anime nar" data-val="nar" onclick="setFilterAnime('nar')">NARUTO</button>
+          <button class="filter-btn filter-btn-anime ds"  data-val="ds"  onclick="setFilterAnime('ds')" >DEMON SLAYER</button>
+        </div>
+      </div>
+
+      <div id="feed"></div>
+      <div id="ctrl">
+        <button class="pri" onclick="triggerEvent(0)">TRIGGER EVENT</button>
+        <button onclick="for(let i=0;i<3;i++) triggerEvent(0)">RAPID ×3</button>
+        <button onclick="resetWorld()">RESET WORLD</button>
+        <span id="speed-lbl">Auto: <span id="speed-val">30s</span></span>
+        <input type="range" id="speed-sl" min="5" max="60" value="30" step="5"
+               oninput="setSpeed(this.value)">
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div id="sidebar">
+
+      <div>
+        <div class="ss-title">WORLD EVENT</div>
+        <div id="weather-panel">
+          <div style="font-size:9px;color:#333355;font-style:italic">No active world event</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="ss-title">WORLD STATE</div>
+        <div class="ws-item"><span class="ws-k">Active Wars</span>      <span class="ws-v" id="ws-wars">0</span></div>
+        <div class="ws-item"><span class="ws-k">Alliances</span>        <span class="ws-v" id="ws-al2">0</span></div>
+        <div class="ws-item"><span class="ws-k">Fallen / Queue</span>   <span class="ws-v" id="ws-fall">0 / 0</span></div>
+        <div class="ws-item"><span class="ws-k">Marked Targets</span>   <span class="ws-v" id="ws-marked">0</span></div>
+      </div>
+
+      <div>
+        <div class="ss-title">ACTIVE WARS</div>
+        <div id="war-list"><div style="font-size:9px;color:#333355;font-style:italic">No active wars</div></div>
+      </div>
+
+      <div>
+        <div class="ss-title">FACTION TENSIONS</div>
+        <div id="tension-list"></div>
+      </div>
+
+      <div>
+        <div class="ss-title">THREAT LEADERBOARD</div>
+        <div id="threat-list"></div>
+      </div>
+
+      <div>
+        <div class="ss-title">REGIONS</div>
+        <div id="region-list"></div>
+      </div>
+
+      <div>
+        <div class="ss-title">ALLIANCES</div>
+        <div id="al-list"><div style="font-size:9px;color:#333355;font-style:italic">None yet</div></div>
+      </div>
+
+      <div>
+        <div class="ss-title">NPC ROSTER</div>
+        <div id="npc-list"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- JS: load order matters — data → templates → systems → world → engine → render -->
+<script src="js/data.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/dialogue.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/world.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/render.js"></script>
+
+<script>
+  // Bootstrap
+  W = initWorld();
+  const loaded = loadState();
+  renderSidebar();
+  updateStats();
+
+  if (loaded) {
+    // Restore feed from saved state
+    renderFeed();
+  } else {
+    // Fresh start — fire opening events
+    setTimeout(() => {
+      triggerEvent(0);
+      triggerEvent(0);
+      triggerEvent(0);
+    }, 300);
+  }
+
+  setSpeed(30);
+</script>
+
+</body>
+</html>
